@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modulo di Nomina PAV</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 210mm;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .nomination {
+            background: white;
+            padding: 40px;
+            border: 3px solid #27ae60;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #27ae60;
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .header .subtitle {
+            color: #34495e;
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .company-section {
+            background: #ecf0f1;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            margin: 20px -20px 15px -20px;
+        }
+        
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .field-row.single {
+            grid-template-columns: 1fr;
+        }
+        
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .field-label {
+            font-size: 11px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .field-input {
+            border-bottom: 2px solid #bdc3c7;
+            min-height: 30px;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box strong {
+            color: #155724;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .qualification-box {
+            background: #27ae60;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            margin: 25px 0;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .qualification-box h2 {
+            margin: 0;
+            font-size: 36px;
+            letter-spacing: 3px;
+        }
+        
+        .work-section {
+            background: #fff9e6;
+            border: 3px solid #f39c12;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+        
+        .work-title {
+            font-weight: bold;
+            color: #d35400;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        
+        .work-input-area {
+            background: white;
+            border: 2px solid #d35400;
+            min-height: 150px;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 2;
+            border-radius: 4px;
+        }
+        
+        .example-text {
+            font-size: 11px;
+            color: #856404;
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(243, 156, 18, 0.1);
+            border-left: 3px solid #f39c12;
+        }
+        
+        .supervision-box {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+        
+        .supervision-title {
+            font-weight: bold;
+            color: #856404;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        
+        .authorization-box {
+            background: #d4edda;
+            border: 3px solid #28a745;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+        
+        .authorization-title {
+            font-weight: bold;
+            color: #155724;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .signature-box {
+            text-align: center;
+        }
+        
+        .signature-label {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 50px;
+            font-weight: bold;
+        }
+        
+        .signature-line {
+            border-top: 2px solid #2c3e50;
+            padding-top: 8px;
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid #bdc3c7;
+            text-align: center;
+            font-size: 10px;
+            color: #7f8c8d;
+        }
+        
+        .print-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            border-radius: 4px;
+        }
+        
+        .print-btn:hover {
+            background: #1e8449;
+        }
+        
+        .warning-box {
+            background: #ffe6e6;
+            border: 2px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box strong {
+            color: #721c24;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Stampa Modulo di Nomina PAV</button>
+    
+    <div class="nomination">
+        <div class="header">
+            <h1>Modulo di Nomina</h1>
+            <div class="subtitle">PERSONA AVVERTITA (PAV)</div>
+            <p>Attribuzione della qualifica per l'esecuzione di lavori elettrici<br>
+            ai sensi della Norma CEI 11-27 ed. VI (2025) punto 4.15.2 e del D.Lgs. 81/2008 art. 82-83</p>
+        </div>
+
+        <div class="company-section">
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Ragione Sociale</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Partita IVA / C.F.</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+            <div class="field-row single">
+                <div class="field">
+                    <div class="field-label">Sede Legale / Unità Produttiva</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Datore di Lavoro / Legale Rappresentante</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">RSPP</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Il sottoscritto Datore di Lavoro</strong>
+            Tenuto conto di:<br>
+            • Specifica formazione CEI 11-27 ricevuta dal lavoratore<br>
+            • Conoscenze di base sul rischio elettrico acquisite<br>
+            • Comportamento tenuto ai fini della sicurezza nell'attività lavorativa<br>
+            • Parere del Medico Competente sull'idoneità fisica alla mansione
+        </div>
+
+        <div class="qualification-box">
+            <h2>NOMINA</h2>
+            <p style="margin: 10px 0 0 0; font-size: 18px;">quale PERSONA AVVERTITA (PAV)</p>
+        </div>
+
+        <div class="company-section">
+            <div class="section-title">Dati del Lavoratore Nominato</div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Cognome e Nome</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Data e Luogo di Nascita</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Codice Fiscale</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Mansione/Qualifica Professionale</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Data Assunzione</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Reparto/Unità Operativa</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="company-section">
+            <div class="section-title">Requisiti per l'Attribuzione della Qualifica PAV</div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Titolo di Studio</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Esperienza nel Settore</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Corso CEI 11-27 Livello 1A+1B</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Ente Erogatore</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Data Corso / N° Attestato</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Data Scadenza / Prossimo Aggiornamento</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="work-section">
+            <div class="work-title">⚡ TIPOLOGIE SPECIFICHE DI LAVORI ELETTRICI AUTORIZZATI ⚡</div>
+            <div style="font-size: 13px; color: #856404; margin-bottom: 15px; text-align: center;">
+                <strong>Il lavoratore è autorizzato ad eseguire ESCLUSIVAMENTE le seguenti tipologie di lavori elettrici<br>SOTTO SUPERVISIONE O SORVEGLIANZA DI UNA PERSONA ESPERTA (PES):</strong>
+            </div>
+            <div class="work-input-area">
+                <!-- Spazio per elencare le mansioni specifiche -->
+            </div>
+            <div class="example-text">
+                <strong>Esempio di compilazione:</strong><br>
+                1. Lavori fuori tensione su impianti in Bassa Tensione (fino a 400V) previa istruzione da parte di PES<br>
+                2. Sostituzione corpi illuminanti previa verifica assenza tensione da parte di PES<br>
+                3. Installazione di canalizzazioni e passaggio cavi sotto la guida di PES<br>
+                4. Assistenza nella manutenzione di quadri elettrici BT affiancato da PES<br>
+                5. Installazione prese e interruttori in impianti messi fuori tensione<br>
+                6. Lavori di collegamento motori elettrici sotto supervisione di PES<br>
+                7. Assistenza in operazioni di misura e collaudo impianti elettrici
+            </div>
+        </div>
+
+        <div class="work-section">
+            <div class="work-title">📍 IMPIANTI / LINEE / AREE SU CUI PUÒ OPERARE</div>
+            <div style="font-size: 13px; color: #856404; margin-bottom: 15px; text-align: center;">
+                <strong>Specificare gli impianti, le linee elettriche o le aree aziendali autorizzate:</strong>
+            </div>
+            <div class="work-input-area" style="min-height: 100px;">
+                <!-- Spazio per elencare impianti specifici -->
+            </div>
+            <div class="example-text">
+                <strong>Esempio di compilazione:</strong><br>
+                - Quadri elettrici di reparto (esclusa cabina MT/BT principale)<br>
+                - Linee di distribuzione BT del reparto produzione<br>
+                - Impianti di illuminazione dei reparti e uffici<br>
+                - Prese forza motrice fino a 400V monofase e trifase<br>
+                - Impianti elettrici aree magazzino e deposito
+            </div>
+        </div>
+
+        <div class="supervision-box">
+            <div class="supervision-title">👁️ SUPERVISIONE OBBLIGATORIA DA PARTE DI PERSONA ESPERTA (PES)</div>
+            <div class="field-row single">
+                <div class="field">
+                    <div class="field-label">Persone Esperte (PES) Autorizzate alla Supervisione di questo PAV</div>
+                    <div class="work-input-area" style="min-height: 80px; margin-top: 10px;">
+                        <!-- Elenco dei PES che possono supervisionare -->
+                    </div>
+                </div>
+            </div>
+            <div class="example-text">
+                <strong>Esempio:</strong> Sig. Mario Rossi (PES matricola 12345), Sig. Giuseppe Verdi (PES matricola 67890)
+            </div>
+            <div style="font-size: 13px; color: #856404; margin-top: 15px; line-height: 1.6;">
+                <strong>⚠️ ATTENZIONE:</strong> La Persona Avvertita (PAV) NON può operare in autonomia. 
+                Deve SEMPRE essere istruita, affiancata o supervisionata da una Persona Esperta (PES) che:
+                <br>• Fornisca istruzioni specifiche prima dell'inizio del lavoro
+                <br>• Verifichi la comprensione delle procedure di sicurezza
+                <br>• Controlli l'esecuzione del lavoro o sia immediatamente disponibile
+                <br>• Intervenga in caso di difficoltà o situazioni impreviste
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>🚫 LIMITAZIONI DELLA PERSONA AVVERTITA (PAV)</strong>
+            • NON può valutare autonomamente i rischi elettrici<br>
+            • NON può organizzare lavori elettrici in autonomia<br>
+            • NON può supervisionare altri lavoratori<br>
+            • NON può ricoprire i ruoli di Preposto ai Lavori (PL) o Unità Responsabile Lavori (URL)<br>
+            • <strong>Può operare SOLO sulle tipologie specificate e SEMPRE sotto supervisione PES</strong><br>
+            • Per lavori sotto tensione NON è autorizzata (richiede qualifica PEI)
+        </div>
+
+        <div class="authorization-box">
+            <div class="authorization-title">VALIDITÀ E CONDIZIONI DELLA NOMINA</div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Data Attribuzione Qualifica</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">N° Protocollo / Registro Nomina</div>
+                    <div class="field-input"></div>
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <div class="field-label">Data Riesame Previsto (consigliato annuale)</div>
+                    <div class="field-input"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Validità fino a</div>
+                    <div class="field-input">☐ Revoca ☐ Data: __________</div>
+                </div>
+            </div>
+            <div style="font-size: 12px; color: #155724; margin-top: 15px; line-height: 1.6;">
+                <strong>La presente nomina decade automaticamente in caso di:</strong><br>
+                • Acquisizione di maggiore esperienza e conseguente promozione a PES<br>
+                • Cambio di mansione o trasferimento ad altra unità produttiva<br>
+                • Mancato aggiornamento formativo nei termini previsti (5 anni)<br>
+                • Giudizio di inidoneità fisica del Medico Competente<br>
+                • Gravi o ripetute violazioni delle procedure di sicurezza<br>
+                • Richiesta del lavoratore di rinuncia alla qualifica
+            </div>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature-box">
+                <div class="signature-label">IL DATORE DI LAVORO<br>LEGALE RAPPRESENTANTE</div>
+                <div class="signature-line">Firma, Data e Timbro Aziendale</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-label">IL LAVORATORE NOMINATO (PAV)<br>per accettazione</div>
+                <div class="signature-line">Firma e Data</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-left: 4px solid #6c757d;">
+            <div style="font-size: 11px; color: #6c757d; line-height: 1.8;">
+                <strong>Per conoscenza e presa visione RSPP:</strong><br>
+                Firma: _________________________________ Data: ______________<br><br>
+                <strong>Parere Medico Competente sull'idoneità alla mansione:</strong><br>
+                ☐ Idoneo ☐ Idoneo con prescrizioni: _________________________ ☐ Non idoneo<br>
+                Firma MC: _________________________________ Data: ______________
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>CONSERVAZIONE E DISTRIBUZIONE:</strong><br>
+            Originale conservato nel fascicolo personale del lavoratore | Copia consegnata al lavoratore<br>
+            Copia agli atti RSPP | Copia consegnata ai PES supervisori | Conservazione: durata rapporto + 10 anni<br><br>
+            Documento conforme a: Norma CEI 11-27 ed. VI (2025) punto 4.15.2 "Lavoratori dipendenti" | D.Lgs. 81/2008 art. 37, 82, 83<br>
+            Generato da: Il Canteràno - Blog Sicurezza sul Lavoro | www.ilcanterano.it
+        </div>
+    </div>
+</body>
+</html>
